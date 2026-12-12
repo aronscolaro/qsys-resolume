@@ -1,0 +1,66 @@
+name: Package Q-SYS plugin
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Generate the standalone plugin
+        run: python build.py --plugin-only
+      - name: Check out Q-SYS Plugin Encryption Tool
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: qsys-plugins/PluginEncryptionTool
+          ref: a3e0917ce61afb8d122bd17765027f712d514df7
+          path: .encryption-tool
+          persist-credentials: false
+      - name: Produce and verify .qplugx
+        shell: pwsh
+        env:
+          SOURCE_FILE: 'dist/Resolume Control.qplug'
+          PACKAGE_FILE: 'Resolume-Control.qplugx'
+        run: |
+          $source = (Resolve-Path -LiteralPath $env:SOURCE_FILE).Path
+          $toolDirectory = (Resolve-Path -LiteralPath .encryption-tool/release).Path
+          $tool = Join-Path $toolDirectory 'plugin_tool_release.exe'
+          $expected = '11F4D11029E0E4C8D47AC7EC2993148B01EB949D742589B6B5C9A3BA6C2BD03B'
+          if ((Get-FileHash -LiteralPath $tool -Algorithm SHA256).Hash -ne $expected) {
+            throw 'Unexpected Q-SYS Plugin Encryption Tool checksum.'
+          }
+          $packageDirectory = (New-Item -ItemType Directory -Path package).FullName
+          $output = Join-Path $packageDirectory $env:PACKAGE_FILE
+          Push-Location $toolDirectory
+          try {
+            & $tool encrypt $source $output
+            if ($LASTEXITCODE -ne 0) { throw "Plugin encryption failed ($LASTEXITCODE)." }
+          } finally {
+            Pop-Location
+          }
+          $envelope = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
+          if ((($envelope.PSObject.Properties.Name | Sort-Object) -join ',') -ne 'data,iv,key') {
+            throw 'Unexpected encrypted plugin format.'
+          }
+          foreach ($field in 'data', 'iv', 'key') {
+            if ([Convert]::FromBase64String($envelope.$field).Length -eq 0) {
+              throw "Empty encrypted plugin field: $field"
+            }
+          }
+          $sourceHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
+          $outputHash = (Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath (Join-Path $packageDirectory 'source-sha256.txt') -Encoding ascii -Value $sourceHash
+          Set-Content -LiteralPath (Join-Path $packageDirectory 'SHA256SUMS.txt') -Encoding ascii -Value "$outputHash  $env:PACKAGE_FILE"
+      - name: Save plugin
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: qplugx
+          path: package/
+          if-no-files-found: error
