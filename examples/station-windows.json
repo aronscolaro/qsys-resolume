@@ -1,0 +1,17 @@
+{
+  "listen": "127.0.0.1",
+  "port": 8095,
+  "allow": [],
+  "token_env": "QSYS_RESOLUME_TOKEN",
+  "app": "C:/Program Files/Resolume Arena/Arena.exe",
+  "projects": {
+    "Auditorium": "C:/Shows/Auditorium.avc"
+  },
+  "monitors": {
+    "Main LED": {
+      "display_id": "\\\\.\\DISPLAY2",
+      "index": 2
+    }
+  },
+  "presets": {}
+}

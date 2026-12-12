@@ -1,0 +1,33 @@
+{
+  "projects": [
+    {
+      "name": "Auditorium",
+      "file": "C:/Shows/Auditorium.avc",
+      "expected": "Auditorium",
+      "bridge_project": "Auditorium",
+      "deck": "Event",
+      "column": "Standby",
+      "output": {
+        "action": "fullscreen",
+        "target": "Main LED"
+      }
+    }
+  ],
+  "osc": [
+    {
+      "name": "Tap BPM",
+      "address": "/composition/tempocontroller/tempotap",
+      "args": [1]
+    },
+    {
+      "name": "Start Recording",
+      "address": "/composition/recorder/record",
+      "args": [1]
+    },
+    {
+      "name": "Stop Recording",
+      "address": "/composition/recorder/record",
+      "args": [0]
+    }
+  ]
+}

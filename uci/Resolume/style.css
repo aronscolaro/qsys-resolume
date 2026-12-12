@@ -1,0 +1,25 @@
+.resolume-cue {
+    color: #f2f4f2;
+    border: 1px solid #454d52;
+    border-radius: 5px;
+    font-family: Roboto;
+    font-size: 13px;
+}
+
+.resolume-cue:pressed {
+    border: 2px solid #75d6c6;
+}
+
+.resolume-blackout {
+    background-color: #68242e;
+    border: 2px solid #f36c7c;
+    border-radius: 5px;
+    color: #fff6f7;
+    font-family: Roboto;
+    font-weight: bold;
+}
+
+.resolume-blackout:value(1) {
+    background-color: #bb3546;
+    color: white;
+}

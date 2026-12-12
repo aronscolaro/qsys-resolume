@@ -1,0 +1,13 @@
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*
+station.json
+station.local.json
+/companion/mac-desktop
+/uci/Mockup.png
+/uci/Mockup-Grade.png
+/uci/Control-Panel.png
