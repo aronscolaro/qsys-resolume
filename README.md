@@ -1,19 +1,36 @@
 # Resolume Control for Q-SYS
 
-<!-- current-main-package -->
-**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 1.2.3
+![Version 1.2.3](docs/badges/version.svg) ![Q-SYS Designer 10.5.1 F6](docs/badges/designer.svg) [![License GPLv3](docs/badges/license.svg)](LICENSE)
 
-[Download the current Q-SYS package](https://github.com/aronscolaro/qsys-resolume/raw/refs/heads/main/downloads/qsys-resolume.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+Launch clips, control layers and inspect output from Resolume Arena or Avenue through a Q-SYS Core. An optional desktop bridge handles workstation output functions.
 
-The panel layout assigns distinct drawing positions to stacked graphics so that repeated labels and groups stay visible in Designer 10.5.1.
+[![Download Q-SYS ZIP](docs/badges/download.svg)](https://github.com/aronscolaro/qsys-resolume/raw/refs/heads/main/downloads/qsys-resolume.zip)　[SHA-256](downloads/SHA256SUMS.txt)　·　**Developed by Aron Scolaro**　·　[aronscolaro.com](https://aronscolaro.com)
 
-Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
+![Resolume Live panel with an empty clip grid and no workstation connected](docs/images/resolume-01-live.png)
 
-The title and field labels now use transparent backgrounds across the operator pages, including optional Editing.
+The Live grid is waiting for the workstation. Configure the Arena host and load a composition to populate the grid.
 
-This plugin controls Resolume Arena or Avenue from a Q-SYS Core. It includes a clip grid, Q-SYS control pins, an English UCI layout, and a desktop bridge for output functions.
+Set **Arena Host** and the web server port. Use **Validate Catalog** on Setup before making the commands available on the operator UCI.
 
-![Resolume Control live clip grid](uci/Control-Panel-Credit.png)
+Extract the ZIP and install **Plugins/Resolume-Control.qplugx**. Keep one installed copy per plugin ID.
+
+## Panels and properties
+
+Captured in Q-SYS Designer 10.5.1 on Windows in local emulation (F6).
+
+<details>
+<summary>Workstation and bridge properties</summary>
+
+![Resolume host, OSC, bridge and thumbnail options](docs/images/resolume-properties.png)
+
+</details>
+
+<details>
+<summary>Setup and catalog validation</summary>
+
+![Setup page with blank bridge token and catalog validation controls](docs/images/resolume-02-setup.png)
+
+</details>
 
 ## Installation
 
@@ -26,6 +43,8 @@ This plugin controls Resolume Arena or Avenue from a Q-SYS Core. It includes a c
 When upgrading from an earlier release, use the new plugin file and review **Bridge Host**, **Bridge Port**, **Grid Thumbnails**, and **Editing** in Designer. This release uses the original plugin ID and control names. Recopy the panels to refresh labels in an existing UCI. Composition, deck, and clip names come from Resolume.
 
 The UCI connects through the Core. The Core uses HTTP and OSC on the AV network to reach the workstation. Restrict access to the devices that need control. Q-SYS 10.0 includes scripting and UCI deployment. For Q-SYS 9.x, check the free activation that applies to the Core model. [Q-SYS release notes](https://help.qsys.com/q-sys_10.0/Content/Release_Notes.htm)
+
+[View the example operator UCI](uci/Control-Panel-Credit.png)
 
 ## Operation
 

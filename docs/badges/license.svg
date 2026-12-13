@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24" role="img" aria-label="License GPLv3">
+  <title>License GPLv3</title>
+  <rect width="120" height="24" rx="4" fill="#526074"/>
+  <path fill="#273847" d="M4 0H67V24H4Q0 24 0 20V4Q0 0 4 0Z"/>
+  <g fill="white" font-family="Verdana,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="33.5" y="16">License</text><text x="93.5" y="16" font-weight="bold">GPLv3</text>
+  </g>
+</svg>
