@@ -242,7 +242,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(layout.RunShow.Legend, "Start Show")
         self.assertEqual(layout.GridFire.Legend, "Play Clip")
         self.assertEqual(layout.FullScreen.Legend, "Full Screen")
-        credit = "Desenvolvido por Aron Scolaro - aronscolaro.com"
+        credit = "Developed by Aron Scolaro  ·  GPLv3"
         for page_index in range(1, 7):
             migrated.page_index = runtime.table_from({"Value": page_index})
             _, graphics = plugin.GetControlLayout(migrated)

@@ -1,9 +1,10 @@
+-- Developed by Aron Scolaro
 -- SPDX-License-Identifier: GPL-3.0-only
 
 PluginInfo = {
     Name = "Video~Resolume Control",
-    Version = "1.2.1.0",
-    BuildVersion = "1.2.1.0",
+    Version = "1.2.2.0",
+    BuildVersion = "1.2.2.0",
     Id = "2040405d-4578-4d35-949b-e45ac2f778d6",
     Author = "Aron Scolaro",
     Description = "Control Resolume Arena or Avenue from a Q-SYS Core."
@@ -154,7 +155,7 @@ function GetControlLayout(props)
         graphics[#graphics + 1] = {
             Type = "Label", Text = value, Position = { x, y }, Size = { w, h },
             FontSize = size or 13, IsBold = (size or 13) >= 18, Color = color or COLORS.ink,
-            Fill = color or COLORS.ink, HTextAlign = "Left", VTextAlign = "Center", ZOrder = 10
+            HTextAlign = "Left", VTextAlign = "Center", ZOrder = 10
         }
     end
     local function control(name, style, x, y, w, h, extra)
@@ -203,7 +204,7 @@ function GetControlLayout(props)
     readout("Connection", 910, 17, 261, 34)
     box(0, 694, 1200, 56)
     readout("Status", 23, 707, 806)
-    label("Desenvolvido por Aron Scolaro - aronscolaro.com", 845, 707, 331, 32, 13, COLORS.muted)
+    label("Developed by Aron Scolaro  ·  GPLv3", 845, 707, 331, 32, 13, COLORS.muted)
 
     if page == 1 then
         box(16, 83, 1168, 68)

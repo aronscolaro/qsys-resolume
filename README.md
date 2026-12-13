@@ -1,14 +1,21 @@
 # Resolume Control for Q-SYS
 
-This plugin controls Resolume Arena or Avenue from a Q-SYS Core. It includes a clip grid, Q-SYS control pins, an English UCI layout, and a desktop bridge for output functions.
+<!-- current-main-package -->
+**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 1.2.2
 
-[Download the latest release](https://github.com/aronscolaro/qsys-resolume/releases/latest)
+[Download the current Q-SYS package](https://github.com/aronscolaro/qsys-resolume/raw/refs/heads/main/downloads/qsys-resolume.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+
+Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
+
+The title and field labels now use transparent backgrounds across the operator pages, including optional Editing.
+
+This plugin controls Resolume Arena or Avenue from a Q-SYS Core. It includes a clip grid, Q-SYS control pins, an English UCI layout, and a desktop bridge for output functions.
 
 ![Resolume Control live clip grid](uci/Control-Panel-Credit.png)
 
 ## Installation
 
-1. Open `Plugin/Resolume Control.qplug` on Windows with Q-SYS Designer or copy it to the Designer Plugins folder. Add **Video → Resolume Control** to the schematic.
+1. Open `Plugins/Resolume-Control.qplugx` on Windows with Q-SYS Designer or copy it to the Designer Plugins folder. Add **Video → Resolume Control** to the schematic.
 2. In Resolume, enable **Preferences → Webserver → Enable Webserver & REST API**. Set **Arena Host** and **Arena Port** in the plugin properties. Resolume uses port 8080 by default. The Core needs network access to the Resolume workstation.
 3. On **Setup**, paste `examples/catalog.json`, update paths and names, and press **Validate Catalog**. The composition files and media live on the Resolume workstation.
 4. Follow the [UCI setup guide](uci/UCI-Setup.md) for the touch panel. Use **Emulate** for initial checks in Designer.
