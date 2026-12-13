@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ORDER = ["layout.lua", "protocol.lua", "runtime.lua"]
 PLUGIN = DIST / "Resolume Control.qplug"
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 PACKAGE_FILES = (
     "LICENSE", "README.md", "build.py",
     "companion/bridge.py", "companion/desktop.py", "companion/mac-desktop.swift",

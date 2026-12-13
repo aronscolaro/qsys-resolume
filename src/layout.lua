@@ -3,8 +3,8 @@
 
 PluginInfo = {
     Name = "Video~Resolume Control",
-    Version = "1.2.2.0",
-    BuildVersion = "1.2.2.0",
+    Version = "1.2.3.0",
+    BuildVersion = "1.2.3.0",
     Id = "2040405d-4578-4d35-949b-e45ac2f778d6",
     Author = "Aron Scolaro",
     Description = "Control Resolume Arena or Avenue from a Q-SYS Core."
@@ -148,14 +148,15 @@ function GetControlLayout(props)
         graphics[#graphics + 1] = {
             Type = "GroupBox", Text = "", Fill = fill or COLORS.panel, StrokeWidth = 0,
             Position = { x, y }, Size = { w, h },
-            ZOrder = fill == COLORS.background and -30 or (fill and -19 or -20)
+            -- One distinct layer per box. Labels use the default foreground.
+            ZOrder = -100 + #graphics
         }
     end
     local function label(value, x, y, w, h, size, color)
         graphics[#graphics + 1] = {
             Type = "Label", Text = value, Position = { x, y }, Size = { w, h },
             FontSize = size or 13, IsBold = (size or 13) >= 18, Color = color or COLORS.ink,
-            HTextAlign = "Left", VTextAlign = "Center", ZOrder = 10
+            HTextAlign = "Left", VTextAlign = "Center"
         }
     end
     local function control(name, style, x, y, w, h, extra)

@@ -1,9 +1,11 @@
 # Resolume Control for Q-SYS
 
 <!-- current-main-package -->
-**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 1.2.2
+**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 1.2.3
 
 [Download the current Q-SYS package](https://github.com/aronscolaro/qsys-resolume/raw/refs/heads/main/downloads/qsys-resolume.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+
+The panel layout assigns distinct drawing positions to stacked graphics so that repeated labels and groups stay visible in Designer 10.5.1.
 
 Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
 

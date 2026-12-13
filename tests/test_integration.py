@@ -246,6 +246,8 @@ class PluginTests(unittest.TestCase):
         for page_index in range(1, 7):
             migrated.page_index = runtime.table_from({"Value": page_index})
             _, graphics = plugin.GetControlLayout(migrated)
+            positions = [g.ZOrder for g in graphics.values() if g.ZOrder not in (None, 0)]
+            self.assertEqual(len(positions), len(set(positions)), page_index)
             self.assertTrue(any(graphic.Text == credit for graphic in graphics.values()), page_index)
 
     def configured(self, minor=29):
